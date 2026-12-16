@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2c">
+  <meta name="description" content="PatiTechs — software testing, web foundations, and IT support. Available for remote opportunities.">
+  <title>PatiTechs | Software Testing & IT</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142033;
+      --muted: #647084;
+      --paper: #f5f7f3;
+      --white: #fff;
+      --navy: #101b2c;
+      --navy-soft: #1b2b42;
+      --lime: #c9f36a;
+      --teal: #67d9c1;
+      --line: #e2e8e1;
+      --radius: 22px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    .topbar {
+      position: absolute;
+      z-index: 2;
+      inset: 0 0 auto;
+      color: var(--white);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      aspect-ratio: 1;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--lime);
+      color: var(--navy);
+      font-size: .82rem;
+      letter-spacing: -.06em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 3vw, 32px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: .9rem;
+    }
+
+    .nav-links a {
+      color: #d3dbe6;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--lime);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 156px 0 92px;
+      background:
+        radial-gradient(ellipse at 87% 45%, rgb(103 217 193 / 15%), transparent 32%),
+        radial-gradient(ellipse at 12% 100%, rgb(201 243 106 / 10%), transparent 35%),
+        var(--navy);
+      color: var(--white);
+    }
+
+    .hero::after {
+      position: absolute;
+      right: -120px;
+      bottom: -240px;
+      width: 520px;
+      height: 520px;
+      border: 1px solid rgb(255 255 255 / 9%);
+      border-radius: 50%;
+      box-shadow: 0 0 0 48px rgb(255 255 255 / 2%), 0 0 0 96px rgb(255 255 255 / 2%);
+      content: "";
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr);
+      align-items: center;
+      gap: 56px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 20px;
+      color: var(--lime);
+      font-size: .78rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 720px;
+      margin-bottom: 22px;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      line-height: .98;
+      letter-spacing: -.075em;
+    }
+
+    h1 span {
+      color: var(--lime);
+    }
+
+    .hero-copy {
+      max-width: 600px;
+      margin-bottom: 30px;
+      color: #c4cfdd;
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 0 19px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      background: var(--lime);
+      color: var(--navy);
+      font-size: .92rem;
+      font-weight: 750;
+      text-decoration: none;
+      transition: transform .18s ease, background-color .18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #d8ff88;
+    }
+
+    .button.secondary {
+      border-color: rgb(255 255 255 / 22%);
+      background: transparent;
+      color: var(--white);
+    }
+
+    .button.secondary:hover {
+      border-color: var(--teal);
+      background: rgb(255 255 255 / 5%);
+    }
+
+    .hero-card {
+      position: relative;
+      padding: 28px;
+      border: 1px solid rgb(255 255 255 / 13%);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgb(255 255 255 / 10%), rgb(255 255 255 / 3%));
+      box-shadow: 0 24px 70px rgb(0 0 0 / 18%);
+      backdrop-filter: blur(8px);
+    }
+
+    .profile-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 24px;
+      border: 1px solid rgb(201 243 106 / 42%);
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgb(201 243 106 / 22%), rgb(103 217 193 / 12%));
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .hero-card h2 {
+      margin-bottom: 8px;
+      font-size: 1.18rem;
+    }
+
+    .hero-card p {
+      margin-bottom: 20px;
+      color: #c4cfdd;
+      font-size: .94rem;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #dbe5ed;
+      font-size: .82rem;
+    }
+
+    .status::before {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--teal);
+      box-shadow: 0 0 0 4px rgb(103 217 193 / 12%);
+      content: "";
+    }
+
+    .quick-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: -1px;
+      background: var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .fact {
+      padding: 20px 14px;
+      background: var(--white);
+      text-align: center;
+    }
+
+    .fact strong {
+      display: block;
+      color: var(--ink);
+      font-size: .98rem;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: .8rem;
+    }
+
+    section.content {
+      padding-block: 92px;
+    }
+
+    .section-heading {
+      max-width: 680px;
+      margin-bottom: 38px;
+    }
+
+    .section-heading .eyebrow {
+      color: #5e8e23;
+    }
+
+    h2.section-title {
+      margin-bottom: 12px;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+
+    .section-intro {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 58px;
+      align-items: start;
+    }
+
+    .about-note {
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+    }
+
+    .about-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .about-copy {
+      color: #48566b;
+      font-size: 1.05rem;
+    }
+
+    .about-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      min-height: 240px;
+      padding: 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--white);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgb(20 32 51 / 8%);
+    }
+
+    .card-icon {
+      display: grid;
+      width: 44px;
+      aspect-ratio: 1;
+      margin-bottom: 24px;
+      place-items: center;
+      border-radius: 14px;
+      background: #edf6db;
+      color: #476d1d;
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .card:nth-child(2) .card-icon {
+      background: #e4f6f2;
+      color: #247766;
+    }
+
+    .card:nth-child(3) .card-icon {
+      background: #e9eef8;
+      color: #3a5787;
+    }
+
+    .card h3 {
+      margin-bottom: 9px;
+      font-size: 1.08rem;
+    }
+
+    .card p {
+      margin-bottom: 0;
+      color: var(--muted);
+      font-size: .94rem;
+    }
+
+    .skills-section {
+      background: #edf1ec;
+    }
+
+    .skills-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .skill-group {
+      padding: 28px;
+      border: 1px solid #dfe6dc;
+      border-radius: var(--radius);
+      background: rgb(255 255 255 / 78%);
+    }
+
+    .skill-group h3 {
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .tag {
+      padding: 8px 12px;
+      border: 1px solid #dfe6dc;
+      border-radius: 999px;
+      background: var(--white);
+      color: #405066;
+      font-size: .86rem;
+    }
+
+    .experience-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .experience-item {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 24px;
+      padding: 26px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .experience-item:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .experience-label {
+      color: #5e8e23;
+      font-size: .82rem;
+      font-weight: 750;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .experience-item h3 {
+      margin-bottom: 7px;
+      font-size: 1.1rem;
+    }
+
+    .experience-item p {
+      max-width: 720px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .contact {
+      padding-block: 78px !important;
+      background:
+        radial-gradient(ellipse at 90% 15%, rgb(103 217 193 / 14%), transparent 30%),
+        var(--navy);
+      color: var(--white);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .contact .eyebrow {
+      color: var(--lime);
+    }
+
+    .contact h2 {
+      max-width: 650px;
+      margin-bottom: 14px;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      line-height: 1.02;
+      letter-spacing: -.06em;
+    }
+
+    .contact p {
+      margin-bottom: 0;
+      color: #c4cfdd;
+    }
+
+    .contact-links {
+      display: grid;
+      gap: 12px;
+      min-width: min(100%, 290px);
+    }
+
+    .contact-links a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1px solid rgb(255 255 255 / 18%);
+      border-radius: 14px;
+      color: var(--white);
+      font-size: .9rem;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-links a:hover {
+      border-color: var(--teal);
+      background: rgb(255 255 255 / 5%);
+    }
+
+    .contact-links strong {
+      color: var(--lime);
+      font-size: .76rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      padding: 22px 0;
+      background: #0c1421;
+      color: #aab6c6;
+      font-size: .82rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    @media (max-width: 800px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        gap: 38px;
+      }
+
+      .hero-card {
+        max-width: 460px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .contact-links {
+        max-width: 440px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .wrap {
+        width: min(100% - 32px, 1120px);
+      }
+
+      .nav {
+        min-height: 72px;
+      }
+
+      .nav-links {
+        gap: 13px;
+        font-size: .78rem;
+      }
+
+      .nav-links li:nth-child(2),
+      .nav-links li:nth-child(3) {
+        display: none;
+      }
+
+      .hero {
+        padding: 126px 0 66px;
+      }
+
+      .quick-facts {
+        grid-template-columns: 1fr;
+        gap: 1px;
+      }
+
+      .fact {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 8px;
+        padding: 13px;
+      }
+
+      section.content {
+        padding-block: 68px;
+      }
+
+      .cards,
+      .skills-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: 0;
+      }
+
+      .experience-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .footer-row {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="PatiTechs home">
+        <span class="brand-mark" aria-hidden="true">PT</span>
+        <span>PatiTechs</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">What I do</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid wrap">
+        <div>
+          <p class="eyebrow">Software quality · IT · public health</p>
+          <h1>Better digital work starts with <span>careful details.</span></h1>
+          <p class="hero-copy">I’m PatiTechs — a software tester and IT professional bringing a detail-focused approach to websites, applications, and remote projects.</p>
+          <div class="actions">
+            <a class="button" href="#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+            <a class="button secondary" href="#services">Explore my skills</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Professional profile summary">
+          <img class="profile-photo" src="WIN_20261124_09_57_35_Pro.jpg" alt="PatiTechs profile photo">
+          <h2>Testing with a human point of view</h2>
+          <p>Website and application testing across phones and computers, with a focus on clear findings and useful feedback.</p>
+          <span class="status">Open to remote opportunities</span>
+        </aside>
+      </div>
+    </section>
+
+    <div class="quick-facts" aria-label="Profile highlights">
+      <div class="fact"><strong>uTest · Silver</strong><span>Tester rating</span></div>
+      <div class="fact"><strong>Level 5</strong><span>Certificate in IT</span></div>
+      <div class="fact"><strong>English · Swahili</strong><span>Languages</span></div>
+    </div>
+
+    <section class="content" id="about">
+      <div class="about-grid wrap">
+        <div class="section-heading">
+          <p class="eyebrow">A little about me</p>
+          <h2 class="section-title">Practical experience. A thoughtful approach.</h2>
+        </div>
+        <div class="about-copy">
+          <p>I work as a SHA clerk at a public health facility and also contribute as a software tester on uTest, where I hold a Silver rating. My experience combines careful administrative work with hands-on testing of digital products.</p>
+          <p>I have a Level 5 Certificate in IT, know HTML, CSS, and JavaScript, and am interested in remote opportunities across software testing, web, and IT work. I communicate in English and Swahili.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="services" style="padding-top: 0">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">What I can help with</p>
+          <h2 class="section-title">Skills for real-world digital work.</h2>
+          <p class="section-intro">A practical mix of testing, web foundations, and IT knowledge.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">01</div>
+            <h3>Website & app testing</h3>
+            <p>Testing websites and applications on smartphones, desktop computers, and all-in-one PCs.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">02</div>
+            <h3>Test execution & reporting</h3>
+            <p>Executing test cases, carrying out manual checks, and documenting bugs with clear reports.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">03</div>
+            <h3>Web foundations</h3>
+            <p>Working with HTML, CSS, and JavaScript to build and understand web experiences.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content skills-section" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Tools of my trade</p>
+          <h2 class="section-title" id="skills-title">A broad, grounded skill set.</h2>
+        </div>
+        <div class="skills-layout">
+          <div class="skill-group">
+            <h3>Testing & technology</h3>
+            <div class="tags">
+              <span class="tag">Website testing</span>
+              <span class="tag">Application testing</span>
+              <span class="tag">Manual testing</span>
+              <span class="tag">Test-case execution</span>
+              <span class="tag">Bug reporting</span>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <h3>Devices & communication</h3>
+            <div class="tags">
+              <span class="tag">Smartphones</span>
+              <span class="tag">Desktop PCs</span>
+              <span class="tag">All-in-one PCs</span>
+              <span class="tag">English</span>
+              <span class="tag">Swahili</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content" id="experience">
+      <div class="wrap">
+        <div class="section-heading">
+          <p class="eyebrow">Experience & learning</p>
+          <h2 class="section-title">Work grounded in care and curiosity.</h2>
+        </div>
+        <div class="experience-list">
+          <article class="experience-item">
+            <div class="experience-label">Current role</div>
+            <div>
+              <h3>SHA Clerk · Public health facility</h3>
+              <p>Administrative work in a public health setting, bringing a service-focused and detail-aware perspective to every task.</p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-label">Software testing</div>
+            <div>
+              <h3>uTest · Silver-rated tester</h3>
+              <p>Testing websites and applications on phones and computers, and reporting findings clearly.</p>
+            </div>
+          </article>
+          <article class="experience-item">
+            <div class="experience-label">Education</div>
+            <div>
+              <h3>Level 5 Certificate in IT</h3>
+              <p>Formal IT training supporting ongoing learning and work with digital products.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="content contact" id="contact">
+      <div class="contact-grid wrap">
+        <div>
+          <p class="eyebrow">Let’s work together</p>
+          <h2>Have a remote opportunity or project in mind?</h2>
+          <p>Reach out by email or WhatsApp. I’m happy to connect in English or Swahili.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:patrickmunene2005@gmail.com">
+            <strong>Email</strong>
+            <span>patrickmunene2005@gmail.com</span>
+          </a>
+          <a href="https://wa.me/254797569816" target="_blank" rel="noopener noreferrer">
+            <strong>WhatsApp</strong>
+            <span>+254 797 569 816</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row wrap">
+      <p>© 2026 PatiTechs. Personal portfolio.</p>
+      <p>This is a personal profile and is not an official public health facility website.</p>
+    </div>
+  </footer>
+</body>
+</html>
